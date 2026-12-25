@@ -33,7 +33,7 @@ class CardService:
         if not result.allowed:
             return result
         for rule in self._rules:
-            result = rule.check(card, context)
+            result = checked(rule.check(card, context))
             if not result.allowed:
                 return result
         return CheckResult(True)
